@@ -47,6 +47,7 @@ private static void OnResultRetrieved(string link, IDictionary<string, string> r
     Console.WriteLine(results["br"]);
 }
 ```
-# Scrape Multiple Target Pages with Predicate and Throttling
+# Scrape Multiple Target Pages with Throttling
+ScrapeX can wait a specified amount of time before visiting each result or target page. This can save considerable bandwidth.
 # Use Your Own HttpClient
 It's often the case that you'll need authentication, cookies, headers, etc. to scrape your data. This can be achieved using an HttpClient to send and receive the web requests.
