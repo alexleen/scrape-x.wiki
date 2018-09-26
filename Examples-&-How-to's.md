@@ -1,13 +1,12 @@
 In addition to the examples listed below, [the tests](https://github.com/alexleen/scrape-x/tree/master/Source/ScrapeX.Test) are always a good place to look for usage and expected behavior.
 
 ### Table of Contents:
-[Scrape Single Target Page](#scrape-single-target-page)  
-[Scrape Several Target Pages](#scrape-several-target-pages)  
-[Scrape Multiple Target Pages from Search Result](#scrape-multiple-target-pages-from-search-result)  
-* [with Predicate](#with-predicate)  
-* [with Throttling](#with-throttling)  
-
-[Use Your Own HttpClient](#use-your-own-httpclient)
+* [Scrape Single Target Page](#scrape-single-target-page)
+* [Scrape Several Target Pages](#scrape-several-target-pages)
+* [Scrape Multiple Target Pages from Search Result](#scrape-multiple-target-pages-from-search-result)
+  * [with Predicate](#with-predicate)
+  * [with Throttling](#with-throttling)
+* [Use Your Own HttpClient](#use-your-own-httpclient)
 # Scrape Single Target Page
 ```cs
 private static void Main(string[] args)
