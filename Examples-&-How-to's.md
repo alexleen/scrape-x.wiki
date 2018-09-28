@@ -7,6 +7,8 @@ In addition to the examples listed below, [the tests](https://github.com/alexlee
   * [with Predicate](#with-predicate)
   * [with Throttling](#with-throttling)
 * [Use Your Own HttpClient](#use-your-own-httpclient)
+  * [Simple Authentication Example](#simple-authentication-example)
+    * [Using a Header](#using-a-header)
 # Scrape Single Target Page
 ```cs
 private static void Main(string[] args)
