@@ -140,4 +140,30 @@ Add a call to `ThrottleTargetResultRetrieval(TimeSpan)` to specify how much time
 .ThrottleSearchResultRetrieval(TimeSpan.FromSeconds(1))
 ```
 # Use Your Own HttpClient
-It's often the case that you'll need authentication, cookies, headers, etc. to scrape your data. This can be achieved using an HttpClient to send and receive the web requests.
+It's often the case that you'll need authentication, cookies, custom headers, etc. to scrape your data. This can be achieved using your own [HttpClient](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient) to send and receive the scraper's web requests.
+## Simple Authentication Example
+```cs
+using (HttpClientHandler handler = new HttpClientHandler())
+{
+    handler.Credentials = new NetworkCredential("username", "password");
+
+    using (HttpClient client = new HttpClient(handler))
+    {
+        ...
+        scraper.UseHttpClient(client)
+        ...
+    }
+}
+```
+### Using a Header
+```cs
+using (HttpClient client = new HttpClient())
+{
+    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", "encodedPassword");
+                
+    ...
+    scraper.UseHttpClient(client)
+    ...
+}
+```
+Please see [official HttpClient docs](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient) for more information on how to use the HttpClient.
