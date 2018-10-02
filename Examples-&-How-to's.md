@@ -6,6 +6,7 @@ In addition to the examples listed below, [the tests](https://github.com/alexlee
 * [Scrape Multiple Target Pages from Search Result](#scrape-multiple-target-pages-from-search-result)
   * [with Predicate](#with-predicate)
   * [with Throttling](#with-throttling)
+* [Scrape Result Page Itself](#scrape-result-page-itself)
 * [Use Your Own HttpClient](#use-your-own-httpclient)
   * [Simple Authentication Example](#simple-authentication-example)
     * [Using a Header](#using-a-header)
@@ -141,6 +142,17 @@ Add a call to `ThrottleTargetResultRetrieval(TimeSpan)` to specify how much time
 //Waits 1s before retrieving a new page of search results
 .ThrottleSearchResultRetrieval(TimeSpan.FromSeconds(1))
 ```
+# Scrape Result Page Itself
+You can scrape the result page by calling `SetResultPageXPaths(...)`. The XPaths specified in this call must be relative to the node specified in `SetIndividualResultNodeXPath(...)`. If a predicate is specified and not met, result node is not scraped.
+```cs
+.SetResultPageXPaths(new Dictionary<string, string>
+{
+	{ "item1", "td[1]/a" },
+  	{ "item2", "td[1]/a/@href" },
+	{ "etc", "td[2]" }
+})
+```
+**Note:** This call can be used in conjunction with the call to `SetTargetPageXPaths(...)` - they are not mutually exclusive. One or the other must be called, however, or no scraping will occur.
 # Use Your Own HttpClient
 It's often the case that you'll need authentication, cookies, custom headers, etc. to scrape your data. This can be achieved using your own [HttpClient](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient) to send and receive the scraper's web requests.
 ## Simple Authentication Example
