@@ -152,7 +152,7 @@ You can scrape the result page by calling `SetResultPageXPaths(...)`. The XPaths
 	{ "etc", "td[2]" }
 })
 ```
-**Note:** This call can be used in conjunction with the call to `SetTargetPageXPaths(...)` - they are not mutually exclusive. One or the other must be called, however, or no scraping will occur.
+**Note:** This call can be used in conjunction with the call to `SetTargetPageXPaths(...)` - they are not mutually exclusive. At least one must be called, however, or no scraping will occur.
 # Use Your Own HttpClient
 It's often the case that you'll need authentication, cookies, custom headers, etc. to scrape your data. This can be achieved using your own [HttpClient](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient) to send and receive the scraper's web requests.
 ## Simple Authentication Example
