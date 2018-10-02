@@ -4,3 +4,4 @@ Here you'll find how-to's, examples, documentation, and other helpful informatio
 
 * [Examples & How-to's](https://github.com/alexleen/scrape-x/wiki/Examples-&-How-to's)
 * [[Documentation|Documentation]]
+* [[Reference|Reference]]
